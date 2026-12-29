@@ -23,7 +23,10 @@
   // ▲▲▲ 其他地方都不用改 ▲▲▲
 
   if (/^https:\/\/script\.google\.com\//.test(SYSTEM_URL)) {
-    // 系統嵌在這個頁面裡顯示，網址列只會看到 GitHub 的網址
+    // 系統嵌在這個頁面裡顯示，網址列只會看到這個頁面的網址
+    // 信件裡的設定密碼連結帶有 ?reset=一次性代碼，要一起轉給系統（只接受英數字代碼）
+    var m = /[?&]reset=([0-9a-f]{16,128})(?:&|$)/.exec(location.search);
+    if (m) SYSTEM_URL += "?reset=" + m[1];
     document.write('<iframe src="' + SYSTEM_URL + '" title="學刊稿件管理系統" allow="clipboard-write"></iframe>' +
       '<a class="alt" href="' + SYSTEM_URL + '" target="_top">畫面空白或無法登入？點這裡直接開啟</a>');
   } else {
